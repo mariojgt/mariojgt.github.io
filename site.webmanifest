@@ -1,0 +1,25 @@
+{
+  "name": "Mario Tarosso — Portfolio",
+  "short_name": "Mario Tarosso",
+  "description": "Software engineering, creative tools, and playable worlds.",
+  "lang": "en-GB",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "background_color": "#0b1113",
+  "theme_color": "#0b1113",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
