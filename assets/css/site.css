@@ -1,0 +1,811 @@
+@font-face {
+  font-family: 'Jersey 10';
+  src: url('../fonts/jersey-10-latin.woff2') format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Manrope';
+  src: url('../fonts/manrope-latin.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  --ink: #fff7e6;
+  --deep: #47141c;
+  --accent: #ffcf3f;
+  --soft: color-mix(in srgb, var(--ink) 80%, var(--deep));
+  --edge: clamp(16px, 2.8vw, 40px);
+  --pixel: 'Jersey 10', 'Courier New', monospace;
+  /* A four pixel step on each corner, the same size as a game pixel. */
+  --stepped: polygon(
+    0 4px, 4px 4px, 4px 0, calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px,
+    100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%,
+    4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px)
+  );
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  background: var(--deep);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  color: var(--ink);
+  font: 500 17px/1.55 Manrope, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.playing {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+ul,
+ol {
+  list-style: none;
+  padding: 0;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+button,
+select {
+  color: inherit;
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.skip {
+  position: fixed;
+  z-index: 10;
+  inset: 8px auto auto 8px;
+  padding: 12px 16px;
+  background: var(--ink);
+  color: #2a2230;
+  transform: translateY(-200%);
+}
+
+.skip:focus {
+  transform: none;
+}
+
+/* Buttons */
+
+.chip,
+.act,
+.links a,
+.stalls a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 0 16px;
+  border: 0;
+  clip-path: var(--stepped);
+  background: color-mix(in srgb, var(--ink) 14%, var(--deep));
+  color: var(--ink);
+  font: 400 22px/1 var(--pixel);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition-property: background-color, color, scale;
+  transition-duration: 0.12s;
+}
+
+.chip:focus-visible,
+.act:focus-visible,
+.links a:focus-visible,
+.stalls a:focus-visible {
+  outline-offset: -5px;
+}
+
+@media (hover: hover) {
+  .chip:hover,
+  .links a:hover,
+  .stalls a:hover {
+    background: color-mix(in srgb, var(--ink) 28%, var(--deep));
+  }
+
+  .act:hover,
+  .chip--main:hover {
+    background: var(--ink);
+  }
+}
+
+.chip:active,
+.act:active,
+.links a:active,
+.stalls a:active {
+  scale: 0.96;
+}
+
+.act,
+.chip--main {
+  background: var(--accent);
+  color: #221a26;
+}
+
+.act[aria-disabled='true'] {
+  background: color-mix(in srgb, var(--accent) 26%, var(--deep));
+  color: var(--ink);
+}
+
+.act:focus-visible,
+.chip--main:focus-visible {
+  outline-color: #221a26;
+}
+
+.chip[aria-pressed='true'] {
+  background: var(--ink);
+  color: #221a26;
+}
+
+kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  background: var(--ink);
+  color: #221a26;
+  font: 400 19px/1 var(--pixel);
+}
+
+.act kbd {
+  margin-left: -6px;
+  background: #221a26;
+  color: var(--accent);
+}
+
+/* The game */
+
+.game {
+  --cap: clamp(252px, 28dvh, 290px);
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--deep);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.game__view {
+  position: absolute;
+  inset: 0 auto auto 0;
+  image-rendering: pixelated;
+  touch-action: none;
+  cursor: pointer;
+}
+
+.bar {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: max(16px, env(safe-area-inset-top)) var(--edge) 0;
+  pointer-events: none;
+}
+
+.bar > * {
+  pointer-events: auto;
+}
+
+.bar__who,
+.bar__count,
+.read__bar p {
+  font: 400 26px/42px var(--pixel);
+}
+
+.bar__who,
+.bar__count {
+  padding: 0 14px;
+  clip-path: var(--stepped);
+  background: var(--deep);
+  transition: opacity 0.25s;
+}
+
+.bar__who {
+  margin-right: auto;
+  white-space: nowrap;
+}
+
+.bar__who.is-away {
+  opacity: 0;
+}
+
+.bar__count {
+  white-space: nowrap;
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+}
+
+.bar .chip {
+  background: var(--deep);
+}
+
+.bar .chip--main {
+  background: var(--accent);
+}
+
+.bar .chip[aria-pressed='true'] {
+  background: var(--ink);
+}
+
+@media (hover: hover) {
+  .bar .chip:hover {
+    background: var(--ink);
+    color: #221a26;
+  }
+}
+
+.caption {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--cap);
+  padding: 16px var(--edge) 58px;
+}
+
+/* Every place uses the same three columns, in the game and on the page. */
+.place__text {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.72fr) minmax(0, 1.9fr) minmax(150px, 0.6fr);
+  gap: 8px clamp(24px, 4vw, 64px);
+  align-items: start;
+}
+
+.place__when {
+  color: var(--accent);
+  font: 400 24px/1.1 var(--pixel);
+}
+
+.place__title {
+  font: 400 clamp(42px, 3.8vw, 58px)/0.88 var(--pixel);
+  text-wrap: balance;
+}
+
+.place__role {
+  margin-top: 8px;
+  color: var(--soft);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.place__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  justify-items: start;
+}
+
+.place__body p {
+  max-width: 66ch;
+  text-wrap: pretty;
+}
+
+.hint {
+  color: var(--soft);
+}
+
+.hint--touch {
+  display: none;
+}
+
+.links,
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  font: 400 22px/1.25 var(--pixel);
+}
+
+.caption .tools li {
+  color: color-mix(in srgb, var(--ink) 58%, var(--deep));
+  transition: color 0.2s;
+}
+
+.caption .tools li::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  vertical-align: 2px;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 25%, 25% 25%, 25% 75%, 75% 75%, 75% 25%, 0 25%);
+}
+
+.caption .tools li.is-got {
+  color: var(--accent);
+}
+
+.caption .tools li.is-got::before {
+  clip-path: none;
+}
+
+.kinds button {
+  min-height: 42px;
+}
+
+.stats {
+  display: grid;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.stats div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.stats dt {
+  color: var(--soft);
+}
+
+.stats dd {
+  font: 400 20px/1.3 var(--pixel);
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+/* The path: the same cable, with a stop for every place */
+
+.path {
+  position: absolute;
+  inset: auto var(--edge) 0;
+  height: 52px;
+}
+
+.path::before {
+  content: '';
+  position: absolute;
+  inset: 15px 0 auto;
+  height: 4px;
+  background: color-mix(in srgb, var(--ink) 24%, var(--deep));
+}
+
+.path a {
+  position: absolute;
+  top: 0;
+  height: 48px;
+  padding: 24px 10px 0 0;
+  color: var(--soft);
+  font: 400 19px/1 var(--pixel);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.path a::before {
+  content: '';
+  position: absolute;
+  top: 11px;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  background: color-mix(in srgb, var(--ink) 45%, var(--deep));
+}
+
+.path a:hover,
+.path a[aria-current] {
+  color: var(--ink);
+}
+
+.path a.is-past::before,
+.path a[aria-current]::before {
+  background: var(--accent);
+}
+
+.path__me {
+  position: absolute;
+  top: 7px;
+  left: 0;
+  width: 8px;
+  height: 20px;
+  margin-left: 2px;
+  background: var(--ink);
+  pointer-events: none;
+}
+
+@media (hover: none) {
+  .act kbd,
+  .hint--keys {
+    display: none;
+  }
+
+  .hint--touch {
+    display: block;
+  }
+}
+
+.pad {
+  position: absolute;
+  inset: auto var(--edge) calc(14px + env(safe-area-inset-bottom));
+  display: none;
+  gap: 8px;
+}
+
+.pad button,
+.pad__go {
+  height: 56px;
+  border: 0;
+  clip-path: var(--stepped);
+  background: color-mix(in srgb, var(--ink) 16%, var(--deep));
+  touch-action: none;
+}
+
+.pad button {
+  width: 64px;
+  padding: 0;
+}
+
+.pad button:active {
+  background: var(--ink);
+  color: #221a26;
+}
+
+.pad svg {
+  width: 28px;
+  height: 28px;
+  margin: auto;
+  display: block;
+  fill: currentColor;
+  shape-rendering: crispEdges;
+}
+
+.pad__go {
+  position: relative;
+  flex: 1;
+  display: grid;
+  place-items: center;
+  font: 400 22px/1 var(--pixel);
+}
+
+.pad__go select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  font-size: 16px;
+}
+
+.pad__go:focus-within {
+  background: var(--ink);
+  color: #221a26;
+}
+
+/* The page */
+
+.read__bar {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px var(--edge);
+  background: var(--deep);
+}
+
+.place--how {
+  --deep: #1a1a24;
+}
+
+.read .place {
+  background: var(--deep);
+  scroll-margin-top: 62px;
+}
+
+.read .place__text {
+  max-width: 1320px;
+  margin-inline: auto;
+  padding: 28px var(--edge) 72px;
+}
+
+.read .hint,
+.read .only-game {
+  display: none;
+}
+
+.strip {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  background: var(--deep);
+}
+
+.strip canvas {
+  display: block;
+  image-rendering: pixelated;
+}
+
+.stalls {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 28px 32px;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.stalls li {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  justify-items: start;
+}
+
+.stalls h3 {
+  font: 400 30px/1 var(--pixel);
+}
+
+.stalls p {
+  color: var(--soft);
+  font-size: 16px;
+}
+
+.stalls .stalls__note {
+  color: var(--accent);
+  font: 400 20px/1 var(--pixel);
+}
+
+.only-small {
+  display: none;
+}
+
+.caption .stalls {
+  display: none;
+}
+
+@media (max-width: 1480px) {
+  .path a {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 1180px) {
+  .path a span {
+    display: none;
+  }
+
+  .path a[aria-current] span {
+    display: inline;
+  }
+
+  .path li:nth-last-child(-n + 2) a[aria-current] {
+    direction: rtl;
+    margin-left: 12px;
+    padding: 24px 0 0;
+    transform: translateX(-100%);
+  }
+
+  .path li:nth-last-child(-n + 2) a[aria-current]::before {
+    left: auto;
+    right: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .place__text {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .read .place__text {
+    padding-block: 20px 56px;
+  }
+}
+
+/* Narrow: the caption gets the bottom half, with thumb controls under it. */
+@media (max-width: 900px) and (min-height: 521px), (max-width: 560px) {
+  body {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .game {
+    --cap: clamp(330px, 47dvh, 430px);
+  }
+
+  .bar {
+    gap: 6px;
+  }
+
+  .bar__count,
+  .bar [data-next-season],
+  #inspect,
+  .path {
+    display: none;
+  }
+
+  .only-small {
+    display: inline-flex;
+  }
+
+  .bar__who {
+    font-size: 24px;
+    padding-inline: 10px;
+  }
+
+  .chip {
+    padding-inline: 12px;
+    font-size: 20px;
+  }
+
+  .caption {
+    --pad: calc(80px + env(safe-area-inset-bottom));
+    bottom: var(--pad);
+    height: calc(var(--cap) - var(--pad));
+    padding-bottom: 8px;
+    overflow-y: auto;
+  }
+
+  .caption .tools {
+    display: none;
+  }
+
+  .caption .place__title {
+    font-size: 42px;
+  }
+
+  .caption .place__role {
+    margin-top: 4px;
+  }
+
+  .caption .place__body {
+    gap: 12px;
+  }
+
+  .pad {
+    display: flex;
+  }
+}
+
+/* Small phones: the button comes before the text, so it is never below the fold. */
+@media (max-width: 560px) and (max-height: 780px) {
+  .caption {
+    mask-image: linear-gradient(#000 calc(100% - 24px), transparent);
+  }
+
+  .caption .place__text {
+    gap: 10px;
+  }
+
+  .caption .place__title {
+    font-size: 36px;
+  }
+
+  .caption .links {
+    order: -1;
+  }
+
+  .caption .place__body {
+    padding-bottom: 20px;
+  }
+}
+
+@media (max-width: 389px) {
+  .bar__who {
+    font-size: 20px;
+    padding-inline: 8px;
+  }
+
+  .bar .chip {
+    font-size: 18px;
+    padding-inline: 9px;
+  }
+}
+
+@media (max-width: 340px) {
+  .bar {
+    gap: 4px;
+  }
+
+  .bar__who {
+    font-size: 18px;
+    padding-inline: 6px;
+  }
+
+  .bar .chip {
+    font-size: 17px;
+    padding-inline: 7px;
+  }
+}
+
+/* Short and wide, such as a phone on its side */
+@media (max-height: 520px) and (min-width: 561px) {
+  .game {
+    --cap: 168px;
+  }
+
+  .caption {
+    padding-bottom: 8px;
+    overflow-y: auto;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  .caption .place__text {
+    grid-template-columns: minmax(150px, 0.6fr) minmax(0, 1.7fr);
+  }
+
+  .caption .tools,
+  .bar__count,
+  .path {
+    display: none;
+  }
+
+  .caption .place__title {
+    font-size: 36px;
+  }
+
+  /* Thumbs rest in the bottom corners, so the controls sit over the soil there. */
+  .pad {
+    bottom: calc(var(--cap) + 6px);
+    display: flex;
+  }
+
+  .pad button,
+  .pad__go {
+    height: 48px;
+    background: var(--deep);
+  }
+
+  .pad__go {
+    flex: 0 0 92px;
+    margin-left: auto;
+  }
+
+  .bar {
+    padding-top: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* No scripts, so nothing to switch to */
+body:not(.ready) [data-mode] {
+  visibility: hidden;
+}
+
+@media print {
+  .game,
+  .strip,
+  .read__bar {
+    display: none !important;
+  }
+
+  .read .place {
+    background: none;
+    color: #000;
+    break-inside: avoid;
+  }
+}

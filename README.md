@@ -1,67 +1,77 @@
-# Mario Tarosso — Portfolio
+# mariojgt.github.io
 
-A responsive, liquid-glass portfolio for **https://mariojgt.github.io/**, featuring The Dev Realm, Feather Engine, and Feather Terminal.
+My portfolio, as a place you can walk through: **https://mariojgt.github.io/**
 
-Plain HTML, CSS, and a small progressive-enhancement script. No build step, package installation, API keys, or backend is required. Fonts, product images, icons, and social artwork are hosted locally.
+It starts at sunrise in Brazil in 2013 and ends at first light on Bournemouth pier. The ground is cut open the whole way along, and one cable runs under all of it. Each stop lets you do a small version of the work: scale a zoo's servers, stop exploits until the patch goes live, send three agents to build a bridge.
 
-## Preview
+There is no framework or game engine, and the game uses no image or audio files. Everything is drawn in code on a canvas about 360 pixels wide, then scaled up.
 
-From this directory:
+The world follows the calendar: blossom in spring, butterflies in summer, falling leaves in autumn, snow in winter. Press the season button to try the others, or add `?season=winter` to the address.
 
-```sh
-python3 -m http.server 4173 --bind 127.0.0.1
-```
+Prefer to read? **Read instead** (or `/#read`) shows the same content as a normal page. That page is also what you get without JavaScript.
 
-Open **http://127.0.0.1:4173/**. On systems where Python is named `python`, use that command instead.
-
-## Publish to GitHub Pages
-
-1. Commit and push the site files to this repository's `main` branch.
-2. In GitHub, open **Settings → Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**, then **main** and **/ (root)**. Save.
-4. Wait for the Pages deployment to complete, then open **https://mariojgt.github.io/**.
-
-The `.nojekyll` file enables plain static hosting. The old `mario-tarosso-portfolio.html` address redirects to the homepage, and `404.html` supplies the missing-page design.
-
-If Pages is already configured to publish from `main` at the root, pushing the changes is sufficient. See [GitHub's Pages publishing-source documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
-
-**Custom domain:** the canonical URL, social image URLs, and structured data are currently configured for `https://mariojgt.github.io/`. If you change domains, update `index.html`, the canonical URL in `mario-tarosso-portfolio.html`, `robots.txt`, `sitemap.xml`, and `BASE` in `scripts/check_site.py`. Add your domain through GitHub Pages settings. The three featured project domains remain external project links.
-
-## Edit the site
-
-| File                       | Purpose                                                                          |
-| -------------------------- | -------------------------------------------------------------------------------- |
-| `index.html`               | Content, project links, SEO metadata, and JSON-LD structured data                |
-| `assets/styles/main.css`   | Glass surfaces, typography, responsive layouts, and reduced-motion styles        |
-| `assets/scripts/main.js`   | Copy email, current navigation section, subtle pointer movement, and footer year |
-| `assets/images/`           | Optimised WebP project imagery and the PNG sharing card                          |
-| `assets/favicon.svg`       | Original monogram; PNG variants cover browser and device icons                   |
-| `scripts/social-card.html` | Editable source for the social sharing image                                     |
-| `scripts/check_site.py`    | Dependency-free pre-publish checks                                               |
-
-Main navigation, content, contact links, and project/experience disclosures work without JavaScript. The copy button appears only when the browser supports secure clipboard access. Reduced motion is respected; the glass design has a fallback for browsers without backdrop blur.
-
-The contact address is `mariojgt2@gmail.com`. Professional history and dates were retained from the original portfolio; edit the experience section when they change.
-
-## SEO and sharing
-
-Includes a descriptive title and description, canonical URL, robots rules, XML sitemap, Open Graph and Twitter/X large-card metadata, and Person, WebSite, ProfilePage, and project-list structured data.
-
-The social card is **`assets/images/og-portfolio.png` (1200 × 630)**. It uses an absolute public URL in the metadata, so sharing previews can fetch it after deployment. To update the artwork, edit `scripts/social-card.html`, open it on the local server in a 1200 × 630 viewport, wait for fonts/images, and capture the viewport to replace the PNG. Social networks may cache previews after a deployment.
-
-Run the static checks before publishing:
+## Run it
 
 ```sh
-python3 scripts/check_site.py
+npm start             # http://127.0.0.1:4173
+npm run start:phone   # also opens it to your Wi-Fi, and prints the address for your phone
+npm test
 ```
 
-## Asset sources
+Needs Node. There are no packages to install.
 
-Project imagery is stored locally from the project websites:
+The tests play the real game without a browser. One holds right from Brazil to the pier, one does it with only the scroll wheel, and others check that every skill, the feather and every fast travel stop can be reached. If the path breaks, they fail.
 
-- The Dev Realm: `https://thedevrealm.com/assets/illustrations/main.png`
-- Feather Engine: `https://feather-engine.com/media/glass-playground-scene.jpg`
-- Feather Terminal: `https://www.featherterminal.com/assets/shots/workspace.webp`
-- Profile photo: Mario's existing public GitHub avatar (`https://avatars.githubusercontent.com/u/7347012`).
+## Controls
 
-Manrope is self-hosted under the SIL Open Font License; see `assets/fonts/OFL.txt`. Site icons and the social card layout were created for this portfolio. Product imagery and branding remain with their respective owners.
+| Action | Keys | Mouse or touch |
+| --- | --- | --- |
+| Walk | Arrow keys, A and D | Scroll, or tap where you want to go |
+| Run | Shift | |
+| Jump | Space, W, up arrow | Jump button on small screens |
+| Try the thing here | E or Enter | The coloured button |
+| See how it works | I | Inspect |
+
+## Add or change something
+
+Run `npm start`, edit **`content.js`**, save and refresh. The game, the plain page, the menus and the search details all update. If something is wrong, the terminal says what.
+
+| To add | Do this in `content.js` |
+| --- | --- |
+| A job or project | Copy the example at the top of the file into `places`. A scene is drawn for you |
+| A side project | Add a line to `stalls` in the arcade. A cabinet appears |
+| A game | Add a line to `stalls` in games. A big screen appears |
+| A skill | Add a word to `skills`. It becomes a tag to pick up |
+
+Then run `npm test` before you publish.
+
+**Draw your own scene:** add an object to a file in `assets/js/game/scenes/` with the same name as the place's `id`. `inss` in `career.js` is a good one to copy.
+
+**Change a season:** colours, weather and months are in `assets/js/game/seasons.js`. A test checks the words stay readable.
+
+**Icons:** `node scripts/make-icons.mjs` draws them from the game sprite.
+
+**Sharing image:** open `scripts/social-card.html` at 1200 x 630 and save a screenshot as `assets/images/og-portfolio.png`.
+
+## Where things are
+
+| Path | What it does |
+| --- | --- |
+| `content.js` | All the words, links and skills, in order |
+| `index.html` | Made from `content.js`. Do not edit it by hand |
+| `assets/css/site.css` | The page, captions and controls |
+| `assets/js/boot.js` | Loads the rest, and tries again if a file is lost on the way |
+| `assets/js/main.js` | Switches between playing and reading, and picks the season |
+| `assets/js/play.js` | Sizing, input, captions and the frame loop |
+| `assets/js/strips.js` | The live scenes above each section when reading |
+| `assets/js/engine/` | Pixel drawing, physics and sound |
+| `assets/js/game/game.js` | The rules of the world. Never touches the page, so it can be tested |
+| `assets/js/game/render.js` | Sky, hills, ground, weather and the cable |
+| `assets/js/game/palette.js` | One palette per stretch of the path |
+| `assets/js/game/scenes/` | What each stop looks like and does |
+
+## Publish
+
+GitHub Pages serves the `main` branch from the root. Commit `index.html` along with `content.js`, push to `main`, and it is live.
+
+Fonts are Jersey 10 and Manrope, both under the SIL Open Font License (`assets/fonts/OFL.txt`).

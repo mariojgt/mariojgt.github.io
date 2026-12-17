@@ -4,46 +4,40 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, follow" />
-    <meta name="theme-color" content="#0b1113" />
-    <title>Page not found — Mario Tarosso</title>
+    <meta name="theme-color" content="#0b162b" />
+    <title>Page not found, Mario Tarosso</title>
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="/assets/styles/main.css" />
+    <link rel="stylesheet" href="/assets/css/site.css" />
+    <script type="module" src="/assets/js/lost.js"></script>
     <style>
-      main {
-        min-height: 100svh;
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        justify-content: center;
-        padding-block: 48px;
+      :root {
+        --deep: #0b162b;
+        --accent: #7ff0c4;
       }
-      h1 {
-        font-size: clamp(42px, 8vw, 90px);
-        letter-spacing: -0.04em;
-        margin: 22px 0;
-      }
-      p {
-        color: var(--muted);
-        max-width: 420px;
-      }
-      .button {
-        margin-top: 30px;
+
+      .strip {
+        height: 58dvh;
       }
     </style>
   </head>
   <body>
-    <main class="container">
-      <a class="brand" href="/"
-        ><span class="monogram">m<span>.</span></span
-        >Mario Tarosso.</a
-      >
-      <p class="eyebrow" style="margin-top: 60px">404 / A SMALL DETOUR</p>
-      <h1>A little <span class="serif-word">off track.</span></h1>
-      <p>
-        This page doesn’t exist, but there are plenty of ideas to explore back
-        at the portfolio.
-      </p>
-      <a class="button button-primary" href="/">Back to the good stuff ↗</a>
+    <main class="read">
+      <div class="strip" aria-hidden="true"><canvas></canvas></div>
+      <section class="place">
+        <div class="place__text">
+          <header class="place__head">
+            <h1 class="place__title">No bridge here</h1>
+            <p class="place__role">Page not found</p>
+          </header>
+          <div class="place__body">
+            <p>This address does not lead anywhere. The path starts back at the beginning.</p>
+            <ul class="links">
+              <li><a href="/">Go to the start</a></li>
+              <li><a href="/#pier">Contact me</a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
     </main>
   </body>
 </html>

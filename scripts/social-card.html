@@ -1,239 +1,45 @@
 <!doctype html>
-<html lang="en">
+<!-- The sharing image. Open at 1200 x 630 and save a screenshot as assets/images/og-portfolio.png -->
+<html lang="en-GB">
   <head>
     <meta charset="utf-8" />
     <meta name="robots" content="noindex" />
-    <meta name="viewport" content="width=1200" />
-    <title>Portfolio social card artwork</title>
+    <title>Sharing image</title>
+    <link rel="stylesheet" href="../assets/css/site.css" />
     <style>
-      @font-face {
-        font-family: Manrope;
-        src: url("../assets/fonts/manrope-latin.woff2");
-        font-weight: 200 800;
-      }
-      * {
-        box-sizing: border-box;
-      }
       body {
-        margin: 0;
+        position: relative;
         width: 1200px;
         height: 630px;
         overflow: hidden;
-        background: #0b1113;
-        color: #eff5ef;
-        font-family: Manrope, Arial, sans-serif;
       }
-      .canvas {
-        position: relative;
-        width: 100%;
-        height: 100%;
-        padding: 53px 65px;
-        background: radial-gradient(
-          ellipse at 85% 30%,
-          #21473c7a,
-          transparent 55%
-        );
-      }
-      .brand {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        font-size: 21px;
-        font-weight: 700;
-      }
-      .brand img {
-        width: 40px;
-        height: 40px;
-      }
-      .label {
-        position: absolute;
-        top: 66px;
-        right: 65px;
-        color: #a1b8ab;
-        font-size: 10px;
-        letter-spacing: 3px;
-      }
-      .intro {
-        margin-top: 59px;
-        font-size: 12px;
-        letter-spacing: 2.5px;
-        color: #b9d1c5;
-      }
-      .intro::before {
-        content: "";
-        display: inline-block;
-        height: 7px;
-        width: 7px;
-        border-radius: 50%;
-        background: #b7f5d5;
-        margin-right: 13px;
-      }
-      h1 {
-        font-weight: 700;
-        font-size: 68px;
-        letter-spacing: -3px;
-        line-height: 1.13;
-        margin: 22px 0 23px;
-      }
-      h1 span {
-        font-family: Georgia, serif;
-        font-style: italic;
-        font-weight: 400;
-        color: #b7f5d5;
-        font-size: 77px;
-        letter-spacing: -3px;
-      }
-      .subtitle {
-        font-size: 16px;
-        color: #9db1a9;
-        line-height: 1.8;
-      }
-      .url {
-        position: absolute;
-        left: 65px;
-        bottom: 48px;
-        color: #b7f5d5;
-        font-size: 14px;
-      }
-      .url span {
-        margin-left: 14px;
-      }
-      .projects {
-        position: absolute;
-        width: 380px;
-        height: 460px;
-        right: 52px;
-        top: 142px;
-      }
-      .card {
-        position: absolute;
-        padding: 9px;
-        background: linear-gradient(130deg, #bddcd629, #19302aea);
-        border: 1px solid #c6e3d840;
-        border-radius: 16px;
-        box-shadow: 0 18px 50px #0005;
-        overflow: hidden;
-      }
-      .bar {
-        font-size: 12px;
-        font-weight: 700;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        padding: 5px 5px 12px;
-      }
-      .dot {
-        height: 6px;
-        width: 6px;
-        background: #b7f5d5;
-        border-radius: 50%;
-      }
-      .bar small {
-        font-size: 8px;
-        font-weight: 400;
-        letter-spacing: 1px;
-        margin-left: auto;
-        color: #b8cec3;
-      }
-      .card img {
+
+      canvas {
         display: block;
-        border-radius: 7px;
-        width: 100%;
-        height: auto;
+        width: 1200px;
+        image-rendering: pixelated;
       }
-      .realm {
-        width: 253px;
-        right: 9px;
-        top: 1px;
-        transform: rotate(9deg);
-      }
-      .realm img {
-        height: 127px;
-        object-fit: cover;
-      }
-      .engine {
-        width: 333px;
-        left: -5px;
-        top: 130px;
-        transform: rotate(-7deg);
-      }
-      .terminal {
-        width: 290px;
-        right: 0;
-        top: 320px;
-        transform: rotate(4deg);
-      }
-      .terminal .bar {
-        padding-bottom: 8px;
-      }
-      .terminal p {
-        font: 11px/1.8 monospace;
-        color: #b7cfbf;
-        margin: 0;
-        padding: 2px 5px 8px;
-      }
-      .ring {
-        width: 485px;
-        height: 485px;
+
+      p {
         position: absolute;
-        right: 15px;
-        top: 96px;
-        border: 1px solid #b7f5d514;
-        border-radius: 50%;
-      }
-      .ring::before {
-        content: "";
-        position: absolute;
-        inset: 40px;
-        border: 1px solid #b7f5d510;
-        border-radius: 50%;
-      }
-      .line {
-        position: absolute;
-        bottom: 30px;
-        left: 65px;
-        right: 65px;
-        height: 1px;
-        background: #b7f5d515;
+        left: 104px;
+        bottom: 18px;
+        font: 400 46px/1 var(--pixel);
       }
     </style>
   </head>
   <body>
-    <div class="canvas">
-      <div class="brand">
-        <img src="../assets/favicon.svg" alt="" />Mario Tarosso<span
-          style="color: #b7f5d5; margin-left: -12px"
-          >.</span
-        >
-      </div>
-      <div class="label">ENGINEER / ARCHITECT / CREATOR</div>
-      <div class="intro">IDEAS, CRAFT &amp; A LITTLE CURIOSITY</div>
-      <h1>Engineering ideas<br />into <span>experiences.</span></h1>
-      <div class="subtitle">
-        Developer tools. Playable worlds.<br />Thoughtful digital experiences.
-      </div>
-      <div class="url">mariojgt.github.io <span>↗</span></div>
-      <div class="ring"></div>
-      <div class="projects">
-        <div class="card realm">
-          <div class="bar">
-            <span class="dot" style="background: #ead09e"></span>The Dev Realm
-          </div>
-          <img src="../assets/images/the-dev-realm.webp" alt="" />
-        </div>
-        <div class="card engine">
-          <div class="bar">
-            <span class="dot" style="background: #b8dffb"></span>Feather
-            Engine<small>CREATE WORLDS</small>
-          </div>
-          <img src="../assets/images/feather-playground.webp" alt="" />
-        </div>
-        <div class="card terminal">
-          <div class="bar"><span class="dot"></span>Feather Terminal</div>
-          <p>~/ideas → make something that matters</p>
-        </div>
-      </div>
-      <div class="line"></div>
-    </div>
+    <canvas width="300" height="158"></canvas>
+    <p>AI and security engineer. Walk through my career.</p>
+    <script type="module">
+      import { Pen } from '../assets/js/engine/pen.js';
+      import { Game } from '../assets/js/game/game.js';
+      import { Renderer } from '../assets/js/game/render.js';
+
+      const canvas = document.querySelector('canvas');
+      const game = new Game();
+      const renderer = new Renderer(game, () => document.createElement('canvas'));
+      renderer.draw(new Pen(canvas.getContext('2d')), { w: 300, h: 158, ground: 102 }, 0);
+    </script>
   </body>
 </html>

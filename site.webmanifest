@@ -1,13 +1,13 @@
 {
-  "name": "Mario Tarosso — Portfolio",
+  "name": "Mario Tarosso",
   "short_name": "Mario Tarosso",
-  "description": "Software engineering, creative tools, and playable worlds.",
+  "description": "Walk through my career as a small pixel world.",
   "lang": "en-GB",
   "start_url": "/",
   "scope": "/",
   "display": "browser",
-  "background_color": "#0b1113",
-  "theme_color": "#0b1113",
+  "background_color": "#47141c",
+  "theme_color": "#47141c",
   "icons": [
     {
       "src": "assets/icon-192.png",
