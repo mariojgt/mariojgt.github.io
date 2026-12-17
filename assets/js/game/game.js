@@ -31,13 +31,14 @@ const RUN = 190;
 export class Game {
   /**
    * @param {{content?:any[], saved?:{tools?:string[],blocks?:Record<string,string>},
-   *   compact?:boolean, calm?:boolean, onSound?:(name:string)=>void, onSave?:(data:object)=>void}} options
+   *   compact?:boolean, calm?:boolean, onSound?:(name:string)=>void, onSave?:(data:object)=>void, onAct?:(id:string)=>void}} options
    */
-  constructor({ content = CONTENT, saved = {}, compact = false, calm = false, onSound, onSave } = {}) {
+  constructor({ content = CONTENT, saved = {}, compact = false, calm = false, onSound, onSave, onAct } = {}) {
     this.compact = compact;
     this.calm = calm;
     this.onSound = onSound;
     this.onSave = onSave;
+    this.onAct = onAct;
     this.time = 0;
     /** When something was last tried, so the hint can get out of the way. */
     this.actedAt = -9;
@@ -185,6 +186,7 @@ export class Game {
     this.active = this.place;
     this.actedAt = this.time;
     this.active.scene.act?.(this.active.state, this);
+    this.onAct?.(this.active.id);
   }
 
   /** A click or tap in the world. Scenes get first refusal, then it means "walk here". */

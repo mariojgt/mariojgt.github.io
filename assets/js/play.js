@@ -1,5 +1,6 @@
 // @ts-check
 /** Runs the game in the page: sizing, input, captions and the frame loop. */
+import { count } from './analytics.js';
 import { Pen } from './engine/pen.js';
 import { Sound } from './engine/sound.js';
 import { Game, STEP } from './game/game.js';
@@ -66,6 +67,7 @@ export class Play {
       compact: isCompact(this.view),
       calm,
       onSound: (name) => this.sound.play(name),
+      onAct: (id) => count(`tried ${id}`),
       onSave: (data) => {
         try {
           localStorage.setItem(SAVE_KEY, JSON.stringify(data));
@@ -194,11 +196,16 @@ export class Play {
     this.sound.night = color.stars > 0.5;
     // Stops are evenly spaced, so the marker moves at each place's own rate.
     const along = (game.places.indexOf(place) + (game.player.x - place.x0) / (place.x1 - place.x0)) / game.places.length;
-    $('#me').style.transform = `translateX(${along * this.pathWidth}px)`;
+    const marker = Math.round(along * this.pathWidth);
+    if (marker !== this.marker) {
+      this.marker = marker;
+      $('#me').style.transform = `translateX(${marker}px)`;
+    }
 
     const key = this.inspecting ? 'how' : `${place.id}/${stall ?? ''}`;
     if (key !== this.shown) {
       this.shown = key;
+      count(this.inspecting ? 'opened inspector' : `reached ${stall ?? place.id}`);
       this.#fillCaption(this.inspecting ? 'how' : place.id, stall);
       for (const link of document.querySelectorAll('#game .path a')) {
         const index = game.places.findIndex(({ id }) => id === link.getAttribute('data-go'));
@@ -246,14 +253,6 @@ export class Play {
       list.children[0].append(link);
       body.replaceChildren(text, list);
     }
-    const heading = copy.querySelector('h1');
-    if (heading) {
-      const h2 = document.createElement('h2');
-      h2.className = heading.className;
-      h2.textContent = heading.textContent;
-      heading.replaceWith(h2);
-    }
-
     // The button you press sits with the links, first in line.
     let row = body.querySelector('.links');
     if (!row) {

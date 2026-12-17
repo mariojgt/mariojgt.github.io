@@ -5,6 +5,7 @@
  */
 import { places } from '../../content.js';
 import { SEASONS, SEASON_NAMES, seasonOn } from './game/seasons.js';
+import { count, label, startAnalytics } from './analytics.js';
 import { Play } from './play.js';
 import { Strips } from './strips.js';
 
@@ -33,6 +34,7 @@ function startPlaying(id) {
 
 function startReading(id) {
   play?.stop();
+  count('read the page');
   document.body.classList.remove('playing');
   $('#game').hidden = true;
   $('#read').hidden = false;
@@ -56,6 +58,7 @@ function showSeason() {
     button.setAttribute('aria-label', `${SEASONS[season].label}. Change the season`);
   }
   document.documentElement.dataset.season = season;
+  label('season', season);
 }
 
 document.addEventListener('click', (event) => {
@@ -83,6 +86,7 @@ addEventListener('hashchange', () => {
 });
 
 document.body.classList.add('ready');
+startAnalytics();
 showSeason();
 try {
   if (location.hash === '#read') startReading();

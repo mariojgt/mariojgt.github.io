@@ -499,6 +499,23 @@ kbd {
   color: #221a26;
 }
 
+/* Cookies: a question, not a wall. It sits in the sky, clear of the words and controls. */
+
+.cookies {
+  position: fixed;
+  z-index: 5;
+  top: 74px;
+  left: var(--edge);
+  display: grid;
+  gap: 12px;
+  width: min(372px, calc(100vw - 2 * var(--edge)));
+  padding: 16px 18px 18px;
+  clip-path: var(--stepped);
+  background: #1a1a24;
+  --deep: #1a1a24;
+  font-size: 16px;
+}
+
 /* The page */
 
 .read__bar {
@@ -528,7 +545,8 @@ kbd {
 }
 
 .read .hint,
-.read .only-game {
+.read .only-game,
+.caption .only-page {
   display: none;
 }
 
@@ -685,6 +703,15 @@ kbd {
   }
 }
 
+@media (max-width: 560px) {
+  .cookies {
+    top: 68px;
+    gap: 8px;
+    padding: 11px 14px 13px;
+    font-size: 15px;
+  }
+}
+
 /* Small phones: the button comes before the text, so it is never below the fold. */
 @media (max-width: 560px) and (max-height: 780px) {
   .caption {
@@ -782,6 +809,15 @@ kbd {
 
   .bar {
     padding-top: 10px;
+  }
+
+  .cookies {
+    top: 62px;
+    grid-auto-flow: column;
+    align-items: center;
+    width: auto;
+    padding: 10px 14px;
+    font-size: 15px;
   }
 }
 

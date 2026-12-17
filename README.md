@@ -62,6 +62,7 @@ Then run `npm test` before you publish.
 | `assets/css/site.css` | The page, captions and controls |
 | `assets/js/boot.js` | Loads the rest, and tries again if a file is lost on the way |
 | `assets/js/main.js` | Switches between playing and reading, and picks the season |
+| `assets/js/analytics.js` | Microsoft Clarity and the cookie question |
 | `assets/js/play.js` | Sizing, input, captions and the frame loop |
 | `assets/js/strips.js` | The live scenes above each section when reading |
 | `assets/js/engine/` | Pixel drawing, physics and sound |
@@ -69,6 +70,14 @@ Then run `npm test` before you publish.
 | `assets/js/game/render.js` | Sky, hills, ground, weather and the cable |
 | `assets/js/game/palette.js` | One palette per stretch of the path |
 | `assets/js/game/scenes/` | What each stop looks like and does |
+
+## Being found, and counting visits
+
+`npm start` and `npm run build` write `index.html`, `llms.txt` (a plain summary for AI assistants) and `sitemap.xml` from `content.js`, so titles, descriptions and structured data never drift apart.
+
+**Google and Bing:** add the site in [Search Console](https://search.google.com/search-console) and [Bing Webmaster Tools](https://www.bing.com/webmasters), paste the codes they give you into `verify` in `content.js`, publish, then submit `sitemap.xml`.
+
+**Microsoft Clarity:** the project is `clarity` in `content.js`. Clarity cannot see inside a canvas, so `assets/js/analytics.js` reports what happens in the game as events, such as `reached patchstack` or `tried frontier`. It starts with cookies refused, as UK and EU rules need, and it is off on a local preview. Open `/?cookies` to see the question locally.
 
 ## Publish
 

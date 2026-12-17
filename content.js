@@ -35,19 +35,29 @@
 export const site = {
   url: 'https://mariojgt.github.io/',
   name: 'Mario Tarosso',
-  title: 'Mario Tarosso, AI and security engineer',
+  title: 'Mario Tarosso | Lead Engineer, AI and Application Security',
   shareTitle: 'Mario Tarosso: walk through my career',
-  description: 'Walk through my career as a small pixel world, from a support desk in Brazil to leading AI and security engineering in the UK. Drawn entirely in code, with a plain page if you prefer to read.',
+  // Search results cut this off at about 155 letters.
+  description: 'Lead engineer in AI and application security, based in Bournemouth, UK. Walk through my career as a small pixel world, or read the plain version.',
   shareImageAlt: 'A pixel art sunrise over red earth. The name Mario Tarosso stands in the landscape as giant letters, with a small figure in a yellow top beside it.',
   source: 'https://github.com/mariojgt/mariojgt.github.io',
+  x: '@mariojgt2',
+  // Microsoft Clarity project. Leave empty to switch tracking off.
+  clarity: 'zul6olxssz',
+  // Paste the codes from Google Search Console and Bing Webmaster Tools here.
+  verify: { google: '', bing: '' },
   person: {
+    givenName: 'Mario',
+    familyName: 'Tarosso',
+    alternateName: 'mariojgt',
     jobTitle: 'Lead Software Engineer',
     worksFor: { '@type': 'Organization', name: 'Patchstack', url: 'https://patchstack.com/' },
     description: 'Lead engineer working on AI and application security, based in Bournemouth, UK.',
     email: 'mailto:mariojgt2@gmail.com',
     address: { '@type': 'PostalAddress', addressLocality: 'Bournemouth', addressCountry: 'GB' },
-    sameAs: ['https://github.com/mariojgt', 'https://www.linkedin.com/in/mariojgt/', 'https://www.youtube.com/@TheDevRealm'],
-    knowsAbout: ['AI engineering', 'Large language models', 'Model Context Protocol', 'Application security', 'TypeScript', 'Laravel', 'AWS', 'Game development'],
+    sameAs: ['https://github.com/mariojgt', 'https://www.linkedin.com/in/mariojgt/', 'https://x.com/mariojgt2', 'https://www.youtube.com/@TheDevRealm'],
+    alumniOf: { '@type': 'CollegeOrUniversity', name: 'Universidade Norte do Paraná (UNOPAR)' },
+    knowsAbout: ['AI engineering', 'Large language models', 'Model Context Protocol', 'LLM evaluation', 'Application security', 'Software architecture', 'TypeScript', 'Node.js', 'Laravel', 'AWS', 'Game development'],
   },
 };
 
@@ -193,7 +203,7 @@ export const places = [
     role: 'The studio behind the engine and the games',
     text: 'It began as video courses that taught people to make games in Unreal Engine. Now it is where I build the engine, games and tools, and I still share tutorials on YouTube.',
     skills: ['Unreal Engine', 'Teaching'],
-    links: [['YouTube', 'https://www.youtube.com/@TheDevRealm'], ['thedevrealm.com', 'https://thedevrealm.com/']],
+    links: [['thedevrealm.com', 'https://thedevrealm.com/'], ['YouTube', 'https://www.youtube.com/@TheDevRealm']],
   },
   {
     id: 'arcade',

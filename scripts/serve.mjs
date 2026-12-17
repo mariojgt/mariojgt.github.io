@@ -4,12 +4,17 @@
  *   npm start             only this computer can open it
  *   npm run start:phone   anyone on your Wi-Fi can open it
  */
-import { readFile } from 'node:fs/promises';
+import { readFile, stat } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { networkInterfaces } from 'node:os';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { build } from './build.mjs';
+
+/** Always the latest builder, so an old copy in memory can never overwrite newer pages. */
+async function build() {
+  const { mtimeMs } = await stat(new URL('build.mjs', import.meta.url));
+  return (await import(`./build.mjs?at=${mtimeMs}`)).build();
+}
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const PORT = Number(process.env.PORT ?? 4173);
@@ -31,9 +36,9 @@ const server = createServer(async (request, response) => {
     if (path.endsWith('/')) path += 'index.html';
     // Hidden files such as .git are never served.
     if (path.split(/[\\/]/).some((part) => part.startsWith('.'))) throw new Error('hidden');
-    if (path.endsWith('index.html')) {
+    if (/index\.html$|llms\.txt$|sitemap\.xml$/.test(path)) {
       try {
-        if (await build()) console.log('Updated index.html from content.js');
+        if (await build()) console.log('Updated the page from content.js');
       } catch (error) {
         console.error(`\n${error.message}\n`);
       }

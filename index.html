@@ -6,25 +6,40 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#47141c" />
     <meta name="color-scheme" content="dark" />
-    <title>Mario Tarosso, AI and security engineer</title>
-    <meta name="description" content="Walk through my career as a small pixel world, from a support desk in Brazil to leading AI and security engineering in the UK. Drawn entirely in code, with a plain page if you prefer to read." />
+    <title>Mario Tarosso | Lead Engineer, AI and Application Security</title>
+    <meta name="description" content="Lead engineer in AI and application security, based in Bournemouth, UK. Walk through my career as a small pixel world, or read the plain version." />
     <meta name="author" content="Mario Tarosso" />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="application-name" content="Mario Tarosso" />
+    <meta name="apple-mobile-web-app-title" content="Mario Tarosso" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <link rel="canonical" href="https://mariojgt.github.io/" />
-    <meta property="og:type" content="website" />
+    <link rel="alternate" type="text/plain" href="llms.txt" title="Plain text summary" />
+    <link rel="me" href="https://github.com/mariojgt" />
+    <link rel="me" href="https://www.linkedin.com/in/mariojgt/" />
+    <link rel="me" href="https://x.com/mariojgt2" />
+    <link rel="me" href="https://www.youtube.com/@TheDevRealm" />
+    <meta property="og:type" content="profile" />
+    <meta property="profile:first_name" content="Mario" />
+    <meta property="profile:last_name" content="Tarosso" />
+    <meta property="profile:username" content="mariojgt" />
     <meta property="og:locale" content="en_GB" />
     <meta property="og:site_name" content="Mario Tarosso" />
     <meta property="og:title" content="Mario Tarosso: walk through my career" />
-    <meta property="og:description" content="Walk through my career as a small pixel world, from a support desk in Brazil to leading AI and security engineering in the UK. Drawn entirely in code, with a plain page if you prefer to read." />
+    <meta property="og:description" content="Lead engineer in AI and application security, based in Bournemouth, UK. Walk through my career as a small pixel world, or read the plain version." />
     <meta property="og:url" content="https://mariojgt.github.io/" />
     <meta property="og:image" content="https://mariojgt.github.io/assets/images/og-portfolio.png" />
+    <meta property="og:image:secure_url" content="https://mariojgt.github.io/assets/images/og-portfolio.png" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="A pixel art sunrise over red earth. The name Mario Tarosso stands in the landscape as giant letters, with a small figure in a yellow top beside it." />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@mariojgt2" />
+    <meta name="twitter:creator" content="@mariojgt2" />
     <meta name="twitter:title" content="Mario Tarosso: walk through my career" />
-    <meta name="twitter:description" content="Walk through my career as a small pixel world, from a support desk in Brazil to leading AI and security engineering in the UK. Drawn entirely in code, with a plain page if you prefer to read." />
+    <meta name="twitter:description" content="Lead engineer in AI and application security, based in Bournemouth, UK. Walk through my career as a small pixel world, or read the plain version." />
     <meta name="twitter:image" content="https://mariojgt.github.io/assets/images/og-portfolio.png" />
     <meta name="twitter:image:alt" content="A pixel art sunrise over red earth. The name Mario Tarosso stands in the landscape as giant letters, with a small figure in a yellow top beside it." />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
@@ -34,6 +49,7 @@
     <link rel="preload" href="assets/fonts/jersey-10-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="assets/css/site.css" />
+    <link rel="modulepreload" href="assets/js/analytics.js" />
     <link rel="modulepreload" href="assets/js/engine/pen.js" />
     <link rel="modulepreload" href="assets/js/engine/physics.js" />
     <link rel="modulepreload" href="assets/js/engine/sound.js" />
@@ -62,7 +78,19 @@
             "@id": "https://mariojgt.github.io/#person",
             "name": "Mario Tarosso",
             "url": "https://mariojgt.github.io/",
-            "image": "https://mariojgt.github.io/assets/images/mario-tarosso.webp",
+            "mainEntityOfPage": {
+              "@id": "https://mariojgt.github.io/#webpage"
+            },
+            "image": {
+              "@type": "ImageObject",
+              "url": "https://mariojgt.github.io/assets/images/mario-tarosso.webp",
+              "width": 460,
+              "height": 460,
+              "caption": "Mario Tarosso"
+            },
+            "givenName": "Mario",
+            "familyName": "Tarosso",
+            "alternateName": "mariojgt",
             "jobTitle": "Lead Software Engineer",
             "worksFor": {
               "@type": "Organization",
@@ -79,17 +107,37 @@
             "sameAs": [
               "https://github.com/mariojgt",
               "https://www.linkedin.com/in/mariojgt/",
+              "https://x.com/mariojgt2",
               "https://www.youtube.com/@TheDevRealm"
             ],
+            "alumniOf": {
+              "@type": "CollegeOrUniversity",
+              "name": "Universidade Norte do Paraná (UNOPAR)"
+            },
             "knowsAbout": [
               "AI engineering",
               "Large language models",
               "Model Context Protocol",
+              "LLM evaluation",
               "Application security",
+              "Software architecture",
               "TypeScript",
+              "Node.js",
               "Laravel",
               "AWS",
               "Game development"
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://thedevrealm.com/#organization",
+            "name": "The Dev Realm",
+            "url": "https://thedevrealm.com/",
+            "founder": {
+              "@id": "https://mariojgt.github.io/#person"
+            },
+            "sameAs": [
+              "https://www.youtube.com/@TheDevRealm"
             ]
           },
           {
@@ -106,7 +154,10 @@
             "@type": "ProfilePage",
             "@id": "https://mariojgt.github.io/#webpage",
             "url": "https://mariojgt.github.io/",
-            "name": "Mario Tarosso, AI and security engineer",
+            "name": "Mario Tarosso | Lead Engineer, AI and Application Security",
+            "description": "Lead engineer in AI and application security, based in Bournemouth, UK. Walk through my career as a small pixel world, or read the plain version.",
+            "inLanguage": "en-GB",
+            "dateModified": "2026-12-17",
             "isPartOf": {
               "@id": "https://mariojgt.github.io/#website"
             },
@@ -134,7 +185,8 @@
                   "description": "Run several coding agents at once, each in its own Git worktree, with previews and code review in the same window.",
                   "author": {
                     "@id": "https://mariojgt.github.io/#person"
-                  }
+                  },
+                  "applicationCategory": "DeveloperApplication"
                 }
               },
               {
@@ -147,7 +199,8 @@
                   "description": "Visual scripting, physics and play-in-editor, with exports to web, desktop and mobile. I ship my own games with it.",
                   "author": {
                     "@id": "https://mariojgt.github.io/#person"
-                  }
+                  },
+                  "codeRepository": "https://github.com/mariojgt/featherEngine"
                 }
               },
               {
@@ -160,6 +213,10 @@
                   "description": "A caped stick figure protects a white paper city. Fly, swing, run along walls and punch them into rubble.",
                   "author": {
                     "@id": "https://mariojgt.github.io/#person"
+                  },
+                  "gamePlatform": "PC",
+                  "publisher": {
+                    "@id": "https://thedevrealm.com/#organization"
                   }
                 }
               },
@@ -173,6 +230,10 @@
                   "description": "Colourful seven a side arcade football, built around bouncing the ball off the walls.",
                   "author": {
                     "@id": "https://mariojgt.github.io/#person"
+                  },
+                  "gamePlatform": "PC",
+                  "publisher": {
+                    "@id": "https://thedevrealm.com/#organization"
                   }
                 }
               },
@@ -186,6 +247,10 @@
                   "description": "A quiet alpine sandbox. Draw walls, paths and ponds, and the valley answers with bridges, mills and lit windows.",
                   "author": {
                     "@id": "https://mariojgt.github.io/#person"
+                  },
+                  "gamePlatform": "PC",
+                  "publisher": {
+                    "@id": "https://thedevrealm.com/#organization"
                   }
                 }
               },
@@ -199,7 +264,109 @@
                   "description": "A dark fantasy card game. Build a deck, roll enchanted dice for mana and fight fast one on one matches.",
                   "author": {
                     "@id": "https://mariojgt.github.io/#person"
+                  },
+                  "gamePlatform": "PC",
+                  "publisher": {
+                    "@id": "https://thedevrealm.com/#organization"
                   }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 7,
+                "item": {
+                  "@type": "SoftwareApplication",
+                  "name": "DevTitan",
+                  "url": "https://devtitan.thedevrealm.com/",
+                  "description": "A ready-made game backend for Unreal Engine and Feather Engine: leaderboards, cloud saves and player accounts, with no server code.",
+                  "author": {
+                    "@id": "https://mariojgt.github.io/#person"
+                  },
+                  "applicationCategory": "DeveloperApplication"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 8,
+                "item": {
+                  "@type": "SoftwareApplication",
+                  "name": "The Dev Realm Neo",
+                  "url": "https://mariojgt.github.io/thedevrealm-neo/index.html",
+                  "description": "An open source neo-brutalist design system: a CSS kit with React, Vue and Svelte components.",
+                  "author": {
+                    "@id": "https://mariojgt.github.io/#person"
+                  },
+                  "applicationCategory": "DeveloperApplication"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 9,
+                "item": {
+                  "@type": "SoftwareSourceCode",
+                  "name": "TheDevCV",
+                  "url": "https://github.com/mariojgt/TheDevCV",
+                  "description": "A self-hosted CV builder for developers, with job description matching and an MCP server.",
+                  "author": {
+                    "@id": "https://mariojgt.github.io/#person"
+                  },
+                  "codeRepository": "https://github.com/mariojgt/TheDevCV"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 10,
+                "item": {
+                  "@type": "SoftwareSourceCode",
+                  "name": "Invoicio",
+                  "url": "https://github.com/mariojgt/invoicio",
+                  "description": "Invoice management with no backend. Everything stays in your browser.",
+                  "author": {
+                    "@id": "https://mariojgt.github.io/#person"
+                  },
+                  "codeRepository": "https://github.com/mariojgt/invoicio"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 11,
+                "item": {
+                  "@type": "SoftwareSourceCode",
+                  "name": "QA Recipe",
+                  "url": "https://github.com/mariojgt/qa-recipe",
+                  "description": "An MCP server that turns JSON recipes into browser tests an AI agent can run.",
+                  "author": {
+                    "@id": "https://mariojgt.github.io/#person"
+                  },
+                  "codeRepository": "https://github.com/mariojgt/qa-recipe"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 12,
+                "item": {
+                  "@type": "SoftwareSourceCode",
+                  "name": "Laravel God Mode",
+                  "url": "https://github.com/mariojgt/laravel-godmode",
+                  "description": "A complete Docker toolkit for Laravel, with a management panel.",
+                  "author": {
+                    "@id": "https://mariojgt.github.io/#person"
+                  },
+                  "codeRepository": "https://github.com/mariojgt/laravel-godmode"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 13,
+                "item": {
+                  "@type": "SoftwareSourceCode",
+                  "name": "Witchcraft",
+                  "url": "https://github.com/mariojgt/witchcraft",
+                  "description": "Visual scripting for Laravel. Wire triggers to model events without writing the glue.",
+                  "author": {
+                    "@id": "https://mariojgt.github.io/#person"
+                  },
+                  "codeRepository": "https://github.com/mariojgt/witchcraft"
                 }
               }
             ]
@@ -275,6 +442,14 @@
         <button type="button" data-hold="jump" aria-label="Jump"><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M1 5v1h6V5H6V4H5V3H3v1H2v1z" /></svg></button>
       </div>
     </div>
+
+    <section class="cookies" id="cookies" aria-label="Cookies" hidden>
+      <p>Can I use cookies to see how you explore?</p>
+      <div class="row">
+        <button class="chip" type="button" data-cookies="yes">Yes, that is fine</button>
+        <button class="chip" type="button" data-cookies="no">No thanks</button>
+      </div>
+    </section>
 
     <main class="read" id="read">
       <header class="read__bar">
@@ -548,8 +723,8 @@
           <div class="place__body">
             <p>It began as video courses that taught people to make games in Unreal Engine. Now it is where I build the engine, games and tools, and I still share tutorials on YouTube.</p>
             <ul class="links">
-              <li><a href="https://www.youtube.com/@TheDevRealm" target="_blank" rel="noopener">YouTube</a></li>
               <li><a href="https://thedevrealm.com/" target="_blank" rel="noopener">thedevrealm.com</a></li>
+              <li><a href="https://www.youtube.com/@TheDevRealm" target="_blank" rel="noopener">YouTube</a></li>
             </ul>
           </div>
           <ul class="tools" aria-label="Skills from this stop">
@@ -633,8 +808,10 @@
           </header>
           <div class="place__body">
             <p>Every shape is drawn in code on a canvas about 360 pixels wide, then scaled up. Physics runs at a fixed 120 steps a second, the colours follow the season, and an automated test walks the whole path from Brazil to the pier.</p>
+            <p class="only-page">I use Microsoft Clarity to see how people use this site, including recordings of clicks and scrolling. It only sets cookies if you say yes. Microsoft explains what it does with the data in its <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">privacy statement</a>.</p>
             <ul class="links">
               <li><a href="https://github.com/mariojgt/mariojgt.github.io" target="_blank" rel="noopener">Read the source</a></li>
+              <li><button class="chip" type="button" data-ask-cookies>Cookie choice</button></li>
             </ul>
           </div>
           <dl class="stats"></dl>

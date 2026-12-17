@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
 import * as content from '../content.js';
-import { problems, render } from '../scripts/build.mjs';
+import { lastUpdated, llms, problems, render, sitemap } from '../scripts/build.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), 'utf8');
@@ -36,15 +36,31 @@ test('scripts only import files that exist', () => {
   }
 });
 
-test('content.js has no mistakes, and index.html is up to date with it', async () => {
+test('content.js has no mistakes, and the published files are up to date with it', async () => {
   assert.deepEqual(await problems(content), []);
-  assert.ok(html === render(content), 'index.html is out of date. Run: npm run build');
+  const files = { 'index.html': render(content, lastUpdated()), 'llms.txt': llms(content), 'sitemap.xml': sitemap(content, lastUpdated()) };
+  for (const [name, text] of Object.entries(files)) assert.ok(read(name) === text, `${name} is out of date. Run: npm run build`);
 });
 
 test('mistakes in content.js are explained', async () => {
   const bad = { places: [{ id: 'One', nav: 'One', title: 'One', role: 'x', text: 'x', look: { building: 'castle', colors: 'pink' }, links: ['https://x.com'] }, { id: 'two' }, { id: 'two' }] };
   const found = (await problems(bad)).join('\n');
   for (const part of ['lowercase', 'Choose from: office', 'Choose from: brazil', 'should look like', 'needs a title', 'used twice']) assert.match(found, new RegExp(part));
+});
+
+test('titles fit in search results', () => {
+  const { title, description } = content.site;
+  assert.ok(title.length <= 60, `title is ${title.length} letters`);
+  assert.ok(description.length >= 70 && description.length <= 155, `description is ${description.length} letters`);
+});
+
+test('llms.txt covers every job, project and game', () => {
+  const text = read('llms.txt');
+  assert.match(text, /^# .+\n\n> .+\n/);
+  for (const place of content.places) {
+    if (place.skills) assert.ok(text.includes(place.title), place.title);
+    for (const stall of place.stalls ?? []) assert.ok(text.includes(`[${stall.title}](${stall.link[1]})`), stall.title);
+  }
 });
 
 test('search and sharing details agree with each other', () => {

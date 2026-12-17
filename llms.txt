@@ -1,0 +1,49 @@
+# Mario Tarosso
+
+> Lead engineer working on AI and application security, based in Bournemouth, UK. I am open to lead roles in AI and security engineering, remote or hybrid in the UK, Spain or the EU.
+
+This site is a small pixel art game that walks through a career, with the same words on a plain page at https://mariojgt.github.io/#read. Everything it says is below.
+
+## Career
+
+- [INSS](https://mariojgt.github.io/#inss): Junior web developer, Brazil, 2013 to 2016. My first development job. I looked after technical support and built internal systems for the office: a file manager that ran in the browser, and a chat between desks. I studied Computer Science at UNOPAR. Skills: Tech support, Web apps, Comp sci.
+- [Wagamama](https://mariojgt.github.io/#wagamama): Assistant manager, 2017 to 2019. Before I wrote software in the UK I helped run a restaurant. I trained staff, managed the inventory and kept supplier orders under control. Skills: Training, Inventory, Suppliers.
+- [DSM Design](https://mariojgt.github.io/#dsm): Web developer, 2019 to 2022. Back to code. I designed and built websites for companies and individual clients, and started publishing open source Laravel packages. Skills: PHP, Laravel, Tailwind.
+- [Just Move In](https://mariojgt.github.io/#justmovein): Software engineer, 2022 to 2023. Just Move In gets people set up in a new home, from broadband to council tax. I built and maintained features on the internal system its teams work in. Skills: Vue, JavaScript, MySQL.
+- [Frontier](https://mariojgt.github.io/#frontier): Server game developer on Planet Zoo, Cambridge, Sep 2023 to May 2024. I built and ran the AWS services behind a live game, with MySQL, DynamoDB and Redis. Better configuration and automation took 15% off the server bill. Skills: AWS, DynamoDB, Redis, Python.
+- [Freelance](https://mariojgt.github.io/#freelance): Software engineer, Bournemouth, May 2024 to Nov 2025. CRM and automation for a call centre, built with Laravel and Vue. Connecting its new phone platform took more than 10 hours of manual work out of every week. Skills: Nuxt, Docker, CI/CD.
+- [Patchstack](https://mariojgt.github.io/#patchstack): Senior software engineer, Nov 2024 to Aug 2025. Patchstack protects more than 12,000 websites from known vulnerabilities. I worked on the platform underneath: Node.js and TypeScript services on AWS, Kafka pipelines, and the automated tests that let us release with confidence. Skills: Node.js, TypeScript, Kafka, Testing.
+- [Leading at Patchstack](https://mariojgt.github.io/#lead): Lead software engineer, Aug 2025 to now. I own the technical roadmap for my area: LLM features with evals and guardrails, MCP servers that let agents run security work, and Pulse, a product I took from early design to live. Modernising our services cut delivery from six months to two. Skills: MCP, LangGraph, Evals, Grafana, Mentoring.
+
+## Projects
+
+- [Feather Terminal](https://www.featherterminal.com/): A desktop home for parallel AI agents. Run several coding agents at once, each in its own Git worktree, with previews and code review in the same window. Skills: Tauri, Git worktrees.
+- [Feather Engine](https://feather-engine.com/): An open source 3D game engine in the browser. Visual scripting, physics and play-in-editor, with exports to web, desktop and mobile. I ship my own games with it. Skills: Three.js, React.
+- [The Dev Realm](https://thedevrealm.com/): The studio behind the engine and the games. It began as video courses that taught people to make games in Unreal Engine. Now it is where I build the engine, games and tools, and I still share tutorials on YouTube. Skills: Unreal Engine, Teaching.
+
+## Games on Steam
+
+Four games made with Feather Engine: three you can play today and one on the way.
+
+- [Stick Hero: The Beginning](https://store.steampowered.com/app/4989680/Stick_Hero_The_Beginning/): Coming soon on Steam. A caped stick figure protects a white paper city. Fly, swing, run along walls and punch them into rubble.
+- [Chaos Football Club](https://store.steampowered.com/app/4945250/Chaos_Football_Club/): Early access on Steam. Colourful seven a side arcade football, built around bouncing the ball off the walls.
+- [Loop Valley](https://store.steampowered.com/app/4707890/Loop_Valley/): Early access on Steam. A quiet alpine sandbox. Draw walls, paths and ponds, and the valley answers with bridges, mills and lit windows.
+- [RPG Rush](https://store.steampowered.com/app/4579650/Rpg_Rush/): Free to play on Steam. A dark fantasy card game. Build a deck, roll enchanted dice for mana and fight fast one on one matches.
+
+## The arcade
+
+Side projects and open source tools.
+
+- [DevTitan](https://devtitan.thedevrealm.com/): A ready-made game backend for Unreal Engine and Feather Engine: leaderboards, cloud saves and player accounts, with no server code.
+- [The Dev Realm Neo](https://mariojgt.github.io/thedevrealm-neo/index.html): An open source neo-brutalist design system: a CSS kit with React, Vue and Svelte components.
+- [TheDevCV](https://github.com/mariojgt/TheDevCV): A self-hosted CV builder for developers, with job description matching and an MCP server.
+- [Invoicio](https://github.com/mariojgt/invoicio): Invoice management with no backend. Everything stays in your browser.
+- [QA Recipe](https://github.com/mariojgt/qa-recipe): An MCP server that turns JSON recipes into browser tests an AI agent can run.
+- [Laravel God Mode](https://github.com/mariojgt/laravel-godmode): A complete Docker toolkit for Laravel, with a management panel.
+- [Witchcraft](https://github.com/mariojgt/witchcraft): Visual scripting for Laravel. Wire triggers to model events without writing the glue.
+
+## Contact
+
+- [Email me](mailto:mariojgt2@gmail.com)
+- [LinkedIn](https://www.linkedin.com/in/mariojgt/)
+- [GitHub](https://github.com/mariojgt)

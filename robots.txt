@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /scripts/
+Disallow: /tests/
 
+# Plain text summary for AI assistants: https://mariojgt.github.io/llms.txt
 Sitemap: https://mariojgt.github.io/sitemap.xml
